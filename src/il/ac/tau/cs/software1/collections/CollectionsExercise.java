@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Comparator;
+import java.util.Collections;
 
 public class CollectionsExercise {
 
@@ -57,16 +58,15 @@ public class CollectionsExercise {
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
 		List<Integer> result = new ArrayList<>(lst);
-		result.sort(new Comparator<Integer>() {
+
+		Collections.sort(result, new Comparator<Integer>() {
+			@Override
 			public int compare(Integer a, Integer b) {
-				int cmp = Integer.compare(a % p, b % p);
-				if (cmp != 0) {
-					return cmp;
-				}
-				return Integer.compare(lst.indexOf(b), lst.indexOf(a));
+				return Double.compare(Math.cos(a % p), Math.cos(b % p));
 			}
 		});
 
 		return result;
 	}
+
 }
